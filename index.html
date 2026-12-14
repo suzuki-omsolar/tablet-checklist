@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タブレット接続チェックリスト</title>
+<meta name="claude:search" content="OMエコナビのタブレットがつながらないときに、お客様が順番に確認できるチェックリストです。機器の置き場所を描いた家の断面図と、ルーターの差し込み口のイラストを見ながら、各項目に「できた」「ちがう」で答えていきます。ちがう項目には直し方が表示されます。トラブルシューティング、接続確認ガイド。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);
+--ink:light-dark(#1d1d1b,#f1efe9);
+--sub:light-dark(#55534d,#b9b5ab);
+--sun:light-dark(#ffc93c,#3a2f10);
+--sunink:light-dark(#1d1d1b,#ffe39a);
+--panel:light-dark(#fff8e4,#1f1c15);
+--line:light-dark(#e6dfcc,#3a362c);
+--ok:light-dark(#2b8a3e,#69db7c);
+--okbg:light-dark(#ebfbee,#16301c);
+--ng:light-dark(#d9480f,#ff8a5b);
+--ngbg:light-dark(#fff4e6,#3a1f12);
+--wall:light-dark(#f6f1e3,#23211c);
+--roof:light-dark(#5c4033,#8a6a58);
+--dev:light-dark(#ffffff,#2e2c27);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--sun);color:var(--sunink)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 12px;font-weight:900}
+h1 span{display:inline-block}
+.lead{margin:0;max-width:40em;font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.house{width:100%;height:auto;display:block}
+.house text{font:700 14px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+.house .sm{font-size:13px;font-weight:500}
+.pre{margin-top:20px;display:grid;gap:10px}
+.pre p{margin:0;padding:12px 14px;background:light-dark(rgba(255,255,255,.65),rgba(0,0,0,.25));border-radius:10px;font-size:16px}
+.pre b{font-weight:900}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.prog .in{display:flex;gap:14px;align-items:center;max-width:1100px;margin:0 auto;padding:10px max(5vw,16px)}
+.bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.prog span{font-weight:700;white-space:nowrap;font-size:15px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:48px;padding:8px 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+button:focus-visible{outline:3px solid var(--ng);outline-offset:2px}
+.ghost{border-color:var(--line);font-size:15px;min-height:44px}
+section.step{border-top:1px solid var(--line)}
+.sh{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);color:var(--sunink);display:grid;place-items:center;font-size:26px;font-weight:900}
+.done .num{background:var(--ok);color:var(--bg)}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.25;margin:4px 0 4px}
+.sh p{margin:0;color:var(--sub)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.items{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.it{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.it.ok{border-color:var(--ok);background:var(--okbg)}
+.it.ng{border-color:var(--ng);background:var(--ngbg)}
+.it .q{font-weight:700;font-size:18px;margin:0}
+.it .d{margin:4px 0 0;color:var(--sub);font-size:16px}
+.ans{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ans button{flex:1 1 140px}
+.it.ok .y{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.it.ng .n{background:var(--ng);border-color:var(--ng);color:var(--bg)}
+.fix{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:6px solid var(--ng)}
+.it.ng .fix{display:block}
+.fix b{color:var(--ng)}
+.fix ol,.fix ul{margin:6px 0 0;padding-left:1.3em}
+.side{background:var(--panel);border-radius:16px;padding:18px}
+.side h3{margin:0 0 8px;font-size:18px}
+.side p{margin:0 0 8px;font-size:16px}
+.side svg{width:100%;height:auto;display:block}
+.side svg text{font:700 13px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}
+.note{font-size:14px;color:var(--sub)}
+.lamp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-block;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.g{background:#37b24d}.yl{background:#fcc419}.r{background:#f03e3e}
+.arrow{font-weight:900;color:var(--sub)}
+@media(prefers-reduced-motion:no-preference){
+.blink .g{animation:gb 6s infinite}.blink .yl{animation:yb 6s infinite}.blink .r{animation:rb 6s infinite}
+@keyframes gb{0%,8%,16%,24%,32%{opacity:1}4%,12%,20%,28%,36%,100%{opacity:.15}}
+@keyframes yb{0%,55%{opacity:.15}60%,70%,80%{opacity:1}65%,75%,85%,100%{opacity:.15}}
+@keyframes rb{0%,60%{opacity:.15}65%,75%,85%{opacity:1}70%,80%,90%,100%{opacity:.15}}
+}
+.steps{counter-reset:s;margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:2px}
+#result{background:var(--panel)}
+#result h2{margin-top:0}
+.rbox{border-radius:16px;padding:20px;border:3px solid var(--line);background:var(--bg)}
+.rbox.ok{border-color:var(--ok)}.rbox.ng{border-color:var(--ng)}
+.rbox ul{margin:8px 0 0;padding-left:1.2em}
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.card .sym{margin:0 0 4px;font-weight:900;font-size:18px}
+.card .scr{margin:8px 0 12px;padding:12px;border-radius:10px;background:light-dark(#f1f3f5,#24262a);font-size:15px;color:var(--sub)}
+.card .why{margin:0 0 6px;font-weight:700;color:var(--ng)}
+.card ol{margin:0;padding-left:1.3em}
+.card p{margin:8px 0 0}
+footer{background:var(--ink);color:var(--bg)}
+footer p{margin:0 0 6px}
+.reset{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+#ask{display:none;gap:10px;align-items:center;flex-wrap:wrap}
+#ask.on{display:flex}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1><span>タブレットが</span><span>つながらないときの</span><span>チェックリスト</span></h1>
+<p class="lead">上から順番に確認して、当てはまれば「できた」、ちがえば「ちがう」を押してください。「ちがう」を押すと、直し方が出てきます。</p>
+<div class="pre">
+<p><b>機器は出荷前にすべて動作確認済みです。</b>つながらないときは、置き場所やケーブルなど、ご自宅の環境に原因があることがほとんどです。</p>
+<p><b>タブレットとルーターは2台で1セットです。</b>ほかのルーターや、別のお宅のタブレットとは組み合わせられません。</p>
+<p><b>「工場出荷時に戻す（リセット）」はしないでください。</b>同梱資料に手順がありますが、通常は不要です。</p>
+</div>
+</div>
+<svg class="house" viewBox="0 -30 640 480" role="img" aria-label="機器の置き場所：小屋裏にハンドリング・ゲートウェイ・無線ユニット、2階にルーター、1階にタブレット">
+<rect x="0" y="430" width="640" height="20" fill="var(--roof)" opacity=".35"/>
+<polygon points="40,170 320,-20 600,170" fill="var(--roof)"/>
+<polygon points="72,170 320,0 568,170" fill="var(--wall)"/>
+<rect x="72" y="170" width="496" height="260" fill="var(--wall)" stroke="var(--roof)" stroke-width="6"/>
+<line x1="72" y1="170" x2="568" y2="170" stroke="var(--roof)" stroke-width="6"/>
+<line x1="72" y1="300" x2="568" y2="300" stroke="var(--roof)" stroke-width="6"/>
+<text x="122" y="160">小屋裏</text>
+<text x="92" y="200">2階</text>
+<text x="92" y="330">1階</text>
+<!-- attic devices -->
+<text x="230" y="122" text-anchor="middle">ハンドリング</text>
+<rect x="182" y="130" width="96" height="36" rx="4" fill="var(--dev)" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="208" cy="148" r="11" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<line x1="236" y1="140" x2="266" y2="140" stroke="var(--ink)" stroke-width="2"/><line x1="236" y1="148" x2="266" y2="148" stroke="var(--ink)" stroke-width="2"/><line x1="236" y1="156" x2="266" y2="156" stroke="var(--ink)" stroke-width="2"/>
+<text x="340" y="122" text-anchor="middle">ゲートウェイ</text>
+<rect x="306" y="136" width="68" height="30" rx="4" fill="var(--dev)" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="320" cy="151" r="3.5" fill="#37b24d"/>
+<text x="437" y="122" text-anchor="middle">無線ユニット</text>
+<line x1="452" y1="127" x2="452" y2="138" stroke="var(--ink)" stroke-width="3"/>
+<rect x="414" y="138" width="46" height="28" rx="4" fill="var(--dev)" stroke="var(--ink)" stroke-width="2"/>
+<circle cx="426" cy="152" r="4" fill="#fcc419"/><circle cx="440" cy="152" r="4" fill="#f03e3e"/>
+<!-- LAN cable -->
+<path d="M352 166 V 214 H 456 V 252" fill="none" stroke="var(--ng)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="250" y="232" class="sm" fill="var(--ng)" style="fill:var(--ng)">LANケーブル</text>
+<!-- router -->
+<text x="412" y="276" text-anchor="end">ルーター</text>
+<rect x="420" y="252" width="80" height="34" rx="6" fill="var(--dev)" stroke="var(--ink)" stroke-width="2"/>
+<line x1="430" y1="252" x2="424" y2="232" stroke="var(--ink)" stroke-width="3"/><line x1="490" y1="252" x2="496" y2="232" stroke="var(--ink)" stroke-width="3"/>
+<circle cx="440" cy="272" r="3.5" fill="#37b24d"/><circle cx="452" cy="272" r="3.5" fill="#37b24d"/><circle cx="464" cy="272" r="3.5" fill="#37b24d"/>
+<rect x="420" y="286" width="80" height="6" fill="var(--roof)"/>
+<!-- wifi -->
+<path d="M420 300 Q 330 330 262 372" fill="none" stroke="var(--ok)" stroke-width="4" stroke-dasharray="8 8"/>
+<text x="352" y="356" style="fill:var(--ok)">Wi-Fi</text>
+<!-- tablet -->
+<text x="204" y="350" text-anchor="middle">タブレット</text>
+<rect x="164" y="360" width="84" height="58" rx="7" fill="#2b2b2b"/>
+<rect x="171" y="366" width="70" height="46" rx="3" fill="#ffd968"/>
+<rect x="190" y="418" width="32" height="12" fill="var(--roof)"/>
+</svg>
+</div>
+</header>
+
+<div class="prog" aria-live="polite"><div class="in"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 / 0 項目</span></div></div>
+
+<main id="steps"></main>
+
+<section id="result" class="band"><div class="wrap">
+<h2>確認の結果</h2>
+<div id="rbox" class="rbox"></div>
+</div></section>
+
+<section class="band" id="trouble"><div class="wrap">
+<h2>画面にこんな表示が出たら</h2>
+<p class="note" style="margin-top:0">チェックリストを終えても困るときは、表示されている画面に近いものを見てください。</p>
+<div class="tr">
+<div class="card">
+<p class="sym">「このサイトにアクセスできません」と出る</p>
+<div class="scr">このサイトにアクセスできません<br>192.168.11.＊ で接続が拒否されました</div>
+<p class="why">ゲートウェイとつながっていません。</p>
+<ol>
+<li>ルーターのLANケーブルが、奥までしっかり差し込まれているか</li>
+<li>ルーター側の差し込み口が「LAN」になっているか（「INTERNET」ではない）</li>
+<li>ルーターのランプ（INTERNET以外の3つ）が緑色についているか</li>
+<li>画面上部のアドレス（URL）がまちがっていないか</li>
+</ol>
+<p>確認したら、タブレットを再起動して、もう一度つないでください。</p>
+</div>
+<div class="card">
+<p class="sym">リモコン画面は出るが、時刻が大きくずれている</p>
+<div class="scr">画面は表示されるが、表示の時刻が今の時刻と明らかにちがう</div>
+<p class="why">ゲートウェイとはつながっていますが、オフライン状態の画面かもしれません。</p>
+<ol>
+<li>小屋裏の無線ユニットのランプを確認してください（手順2の点滅パターン）</li>
+</ol>
+<p>数分くらいのずれなら、ゲートウェイの時計が少しずれているだけの可能性があります。故障ではありません。</p>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>それでもつながらないときは</b></p>
+<p>お手数ですが、お住まいを建てた工務店、またはOMソーラーまでご連絡ください。このページで「ちがう」になった項目をお伝えいただくと、スムーズにご案内できます。</p>
+<div class="reset">
+<button class="ghost" id="clr" type="button" style="color:var(--bg);border-color:currentColor;background:transparent">チェックをすべて消す</button>
+<div id="ask"><span>すべての回答を消しますか？</span><button type="button" id="yes" style="background:var(--ng);border-color:var(--ng);color:#fff">消す</button><button type="button" id="no" style="color:var(--bg);border-color:currentColor;background:transparent">やめる</button></div>
+</div>
+</div></footer>
+
+<script>
+{
+const ROUTER=`<svg viewBox="0 0 360 170" role="img" aria-label="ルーター背面のイメージ。INTERNET端子はバツ、LAN端子3つは丸">
+<rect x="10" y="20" width="340" height="80" rx="10" fill="var(--dev)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="34" y="46" width="52" height="34" rx="3" fill="#4dabf7" stroke="var(--ink)" stroke-width="2"/>
+${[0,1,2].map(i=>`<rect x="${130+i*72}" y="46" width="52" height="34" rx="3" fill="#ffd43b" stroke="var(--ink)" stroke-width="2"/>`).join('')}
+<text x="60" y="122" text-anchor="middle">INTERNET</text>
+${[0,1,2].map(i=>`<text x="${156+i*72}" y="122" text-anchor="middle">LAN</text>`).join('')}
+<g stroke="var(--ng)" stroke-width="5" stroke-linecap="round"><line x1="46" y1="136" x2="74" y2="162"/><line x1="74" y1="136" x2="46" y2="162"/></g>
+${[0,1,2].map(i=>`<circle cx="${156+i*72}" cy="149" r="13" fill="none" stroke="var(--ok)" stroke-width="5"/>`).join('')}
+</svg><p class="note">イメージ図です。実際の色や並びは機種によって異なります。</p>`;
+
+const LAMP=`<div class="lamp blink"><span class="dot g"></span><span>緑が5回点滅</span><span class="arrow">→</span><span class="dot yl"></span><span class="dot r"></span><span>数分おきに黄と赤が数秒ずつ交互に点滅</span></div><p class="note">電源を入れてから正しい状態になるまで、数分かかります。</p>`;
+
+const S=[
+{t:'はじめに',s:'確認を始める前の準備です。',items:[
+{id:'off',q:'タブレットの電源を一度切りましたか？',d:'電源ボタンを長押しして「電源を切る」を選びます。',f:'電源ボタンを長押しし、画面の「電源を切る」をタップしてください。確認が終わるまで、切ったままにしておきます。'},
+{id:'set',q:'タブレットとルーターに、OMソーラーのステッカーが貼ってありますか？',d:'2台で1セットになっている印です。',f:'ステッカーがないルーターは、OM支給のものではない可能性があります（お客様ご自身のルーターなど）。OM支給のルーターを探してください。見つからない場合は、ご連絡ください。'}
+],side:`<h3>ポイント</h3><p>タブレットとルーターは、あらかじめペアで設定してあります。ほかのルーターにつないでも動きません。</p>`},
+{t:'機器の置き場所',s:'家の断面図と見比べてください。',items:[
+{id:'attic',q:'ハンドリング・ゲートウェイ・無線ユニットは小屋裏にありますか？',f:'これらは通常、小屋裏に設置されています。場所が分からないときは、施工した工務店にお問い合わせください。'},
+{id:'r2f',q:'ルーターは2階にありますか？',d:'ゲートウェイとLANケーブルでつながっています。',f:'ルーターは、ゲートウェイからのLANケーブルが届く2階に置くのがおすすめです。棚の奥や金属製の箱の中は電波が弱くなるので避けてください。'},
+{id:'t1f',q:'タブレットは1階で使っていますか？',f:'1階での使用を想定しています。ルーターから離れすぎていたり、間に厚い壁があったりすると、つながりにくくなります。一度ルーターの近くで試してみてください。'}
+],side:`<h3>おすすめの配置</h3><p><b>小屋裏</b>：ハンドリング、ゲートウェイ、無線ユニット</p><p><b>2階</b>：ルーター</p><p><b>1階</b>：タブレット</p>`},
+{t:'電源とランプ',s:'機器に電気が来ていて、無線がつながっているかを見ます。',items:[
+{id:'pw',q:'ハンドリングとゲートウェイの電源は入っていますか？',f:'コンセントが抜けていないか、ブレーカーが落ちていないかを確認してください。電源を入れ直したら、数分待ってから次へ進みます。'},
+{id:'lamp',q:'無線ユニットのランプは、右の図のように点滅していますか？',d:'緑が5回点滅したあと、数分おきに黄と赤が交互に点滅すれば正常です。',f:'電源を入れた直後は、正しい点滅になるまで数分かかります。5分ほど待ってからもう一度見てください。それでも点滅しない場合は、ゲートウェイとの無線がつながっていません。ご連絡ください。'}
+],side:`<h3>無線ユニットのランプ（正常）</h3>${LAMP}`},
+{t:'ルーターのケーブル',s:'ゲートウェイとルーターをつなぐLANケーブルを見ます。',items:[
+{id:'omr',q:'ゲートウェイからのLANケーブルは、OM支給のルーターにつながっていますか？',d:'お客様ご自身のインターネット用ルーターとまちがえやすいので注意してください。',f:'ステッカーの貼ってあるOM支給のルーターに差し替えてください。お客様ご自身のルーターにつないでも動きません。'},
+{id:'port',q:'ルーター側は「LAN」と書かれた差し込み口に差してありますか？',d:'LANは3つあり、どれに差してもかまいません。',f:'「INTERNET」と書かれた差し込み口に差していませんか？ 抜いて、「LAN」と書かれた3つのうちどれかに、カチッと音がするまで差し込んでください。'},
+{id:'rlamp',q:'ルーターのランプは、INTERNET以外の3つが緑色についていますか？',f:'ルーターの電源コードが抜けていないか確認してください。LANケーブルを一度抜いて、差し直してみてください。'}
+],side:`<h3>差し込み口はここ</h3>${ROUTER}`},
+{t:'タブレットをWi-Fiにつなぐ',s:'タブレットの電源を入れて、ルーターにつなぎます。',items:[
+{id:'wifi',q:'タブレットがルーターのWi-Fiにつながりましたか？',d:'右の手順でつなぎます。つながると通知音が鳴ります。',f:'「保存されたネットワーク」の中から、ステッカーのルーター名を選んでください。見つからないときは、タブレットをルーターの近くに持っていき、もう一度試してください。'},
+{id:'close',q:'ルーターの設定画面が出たら、上にスワイプして閉じましたか？',d:'つながった直後に自動で表示される画面です。この画面は操作しなくて大丈夫です。',f:'画面の下から上へ指でなぞると閉じられます。設定は変更しないでください。'}
+],side:`<h3>Wi-Fiのつなぎ方</h3><ol class="steps"><li>タブレットの電源を入れる</li><li>「設定」を開く</li><li>「Wi-Fi」をタップ</li><li>「保存されたネットワーク」から、ルーターを選ぶ</li><li>通知音が鳴ったらOK</li></ol>`},
+{t:'リモコン画面を開く',s:'最後の確認です。',items:[
+{id:'app',q:'ホーム画面の「OMエコナビ」を押すと、リモコン画面が出ましたか？',d:'Chromeを開いても表示できます。',f:'下の「画面にこんな表示が出たら」で、出ている画面に近いものを確認してください。'}
+],side:`<h3>表示されたら完了です</h3><p>これで設定は終わりです。いつも通りお使いいただけます。</p>`}
+];
+
+const KEY='om-tablet-check-v1';
+let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const all=S.flatMap(s=>s.items);
+
+document.getElementById('steps').innerHTML=S.map((s,i)=>`
+<section class="step band" id="step-${i+1}"><div class="wrap">
+<div class="sh"><div class="num" aria-hidden="true">${i+1}</div><div><h2>${s.t}</h2><p>${s.s}</p></div></div>
+<div class="cols"><ul class="items">${s.items.map(it=>`
+<li class="it" data-id="${it.id}"><p class="q">${it.q}</p>${it.d?`<p class="d">${it.d}</p>`:''}
+<div class="ans"><button type="button" class="y" id="y-${it.id}" aria-pressed="false">できた</button><button type="button" class="n" id="n-${it.id}" aria-pressed="false">ちがう</button></div>
+<div class="fix"><b>直し方</b><br>${it.f}</div></li>`).join('')}</ul>
+<aside class="side">${s.side}</aside></div></div></section>`).join('');
+
+const render=()=>{
+for(const li of document.querySelectorAll('.it')){
+const v=A[li.dataset.id];li.classList.toggle('ok',v==='ok');li.classList.toggle('ng',v==='ng');
+li.querySelector('.y').setAttribute('aria-pressed',v==='ok');li.querySelector('.n').setAttribute('aria-pressed',v==='ng');}
+S.forEach((s,i)=>document.getElementById('step-'+(i+1)).classList.toggle('done',s.items.every(it=>A[it.id]==='ok')));
+const ok=all.filter(it=>A[it.id]==='ok').length,ng=all.filter(it=>A[it.id]==='ng');
+document.getElementById('pbar').style.width=(ok/all.length*100)+'%';
+document.getElementById('ptxt').textContent=`${ok} / ${all.length} 項目 できた`;
+const r=document.getElementById('rbox');
+if(ok===all.length){r.className='rbox ok';r.innerHTML='<p style="margin:0;font-size:22px;font-weight:900;color:var(--ok)">すべて確認できました。設定は完了です。</p><p style="margin:8px 0 0">リモコン画面が表示されていれば、いつも通りお使いいただけます。</p>';}
+else if(ng.length){r.className='rbox ng';r.innerHTML=`<p style="margin:0;font-weight:900;font-size:20px;color:var(--ng)">「ちがう」になった項目が ${ng.length} つあります</p><p style="margin:6px 0 0">各項目の「直し方」を試してから、もう一度「できた」を押してください。</p><ul>${ng.map(it=>`<li><a href="#${'step-'+(S.findIndex(s=>s.items.includes(it))+1)}" style="color:inherit">${it.q}</a></li>`).join('')}</ul>`;}
+else{r.className='rbox';r.innerHTML=`<p style="margin:0">あと ${all.length-ok} 項目です。上から順番に確認してください。</p>`;}
+};
+
+document.getElementById('steps').addEventListener('click',e=>{
+const b=e.target.closest('.ans button');if(!b)return;
+const id=b.closest('.it').dataset.id,v=b.classList.contains('y')?'ok':'ng';
+A[id]=A[id]===v?undefined:v;if(!A[id])delete A[id];save();render();
+if(v==='ok'&&A[id]){const items=[...document.querySelectorAll('.it')];const nx=items.slice(items.indexOf(b.closest('.it'))+1).find(li=>!A[li.dataset.id]);
+if(nx&&!b.closest('.items').contains(nx)){const sec=nx.closest('section');setTimeout(()=>sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),250);}}
+});
+const ask=document.getElementById('ask'),clr=document.getElementById('clr');
+clr.onclick=()=>{ask.classList.add('on');clr.style.display='none'};
+document.getElementById('no').onclick=()=>{ask.classList.remove('on');clr.style.display=''};
+document.getElementById('yes').onclick=()=>{A={};save();render();ask.classList.remove('on');clr.style.display='';scrollTo({top:0})};
+render();
+}
+</script>
+</body>
+</html>
